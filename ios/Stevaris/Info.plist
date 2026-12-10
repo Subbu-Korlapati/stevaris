@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	Checked in, hand authored Info.plist: deliberately NOT relying on
+	GENERATE_INFOPLIST_FILE plus INFOPLIST_KEY_* build setting synthesis.
+	Both approaches are supposed to be equivalent, but the synthesized
+	path proved impossible to visually verify end to end (repeated
+	"missing NSCameraUsageDescription" crashes despite the build setting
+	being present in project.yml every time). A physical file you can
+	open and read removes that whole class of ambiguity. If you ever see
+	this exact crash again, the fix is either "this file didn't make it
+	into the .app bundle" (stale build, DerivedData, or Simulator install;
+	see ios/README.md's troubleshooting notes) rather than
+	"the key is missing from source", since it plainly is not, below.
+
+	The $(...) entries are the standard Xcode Info.plist template keys
+	that GENERATE_INFOPLIST_FILE would otherwise have synthesized for us.
+	Still required with a physical file, substituted from the build
+	settings in project.yml at build time.
+	-->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+
+	<key>NSCameraUsageDescription</key>
+	<string>Stevaris uses your camera to scan a charger's QR code.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Stevaris uses your location to show nearby chargers and sort them by distance.</string>
+	<!-- Only requested (LocationManager.requestAlwaysPermission()) right
+	     before monitoring a single Arrival Mode geofence for the one
+	     charger a driver has started navigating to (StationDetailView's
+	     "Navigate" button) — lets Stevaris surface charging/amenity info
+	     automatically on physical arrival even if the app isn't open. A
+	     denial here is fully normal; When-In-Use access alone still works
+	     while the app is foregrounded/recently backgrounded. -->
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Stevaris can let you know as soon as you arrive at a charger you're navigating to, even in the background, so it can show charging info right away.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<!-- Lets `UIApplication.canOpenURL`/`.open` work against Google Maps'
+	     `comgooglemaps://` scheme (StationDetailView's "Navigate" dialog) —
+	     without declaring the scheme here, `canOpenURL` always returns
+	     false, so Google Maps would never appear as an option even when
+	     installed. -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>comgooglemaps</string>
+	</array>
+
+	<!--
+	Two custom URL schemes this app registers to receive:
+
+	1. "stevaris" — the account-verification email's magic link redirect
+	   (STEVARIS_AUTH_REDIRECT_URL in payment-api's config, default
+	   "stevaris://auth-callback"). Handled by StevarisApp's `.onOpenURL` ->
+	   AuthManager.handleAuthCallback(url:). The same scheme also carries
+	   Live Activity taps as "stevaris://session?intent_id=…", which
+	   PushManager opens onto the active session. This exact auth URL must
+	   ALSO be added to the Supabase project's Authentication > URL
+	   Configuration > Redirect URLs allow-list, or GoTrue silently falls
+	   back to the project's default Site URL instead (see AuthManager.swift's
+	   doc comment and docs/ONBOARDING_AUTH_AND_PAYMENT_DESIGN.md).
+
+	2. The Google Sign-In "reversed client ID" — REQUIRED by the
+	   GoogleSignIn SDK so Safari/Chrome can hand control back to this app
+	   after the sign-in sheet. REPLACE the placeholder below with your own
+	   iOS OAuth client's reversed ID (Google Cloud Console > APIs & Services
+	   > Credentials > OAuth 2.0 Client IDs > iOS client > "iOS URL scheme"),
+	   which is the client ID with the "https://" stripped and its dot-
+	   separated components reversed, e.g. client id
+	   "123-abc.apps.googleusercontent.com" -> scheme
+	   "com.googleusercontent.apps.123-abc". Must match GIDClientID below
+	   (same client, not reversed) and Supabase's Google provider's
+	   "Client IDs" field (comma-separated alongside the existing Web
+	   client ID) — see AuthManager.signInWithGoogle's doc comment.
+	-->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>stevaris</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.YOUR_IOS_CLIENT_ID</string>
+			</array>
+		</dict>
+	</array>
+	<!-- GoogleSignIn SDK reads this automatically (GIDSignIn.sharedInstance
+	     .configuration falls back to it when not set explicitly in code) —
+	     REPLACE with the same iOS OAuth client ID as above, in its normal
+	     (non-reversed) form, e.g. "123-abc.apps.googleusercontent.com". -->
+	<key>GIDClientID</key>
+	<string>YOUR_IOS_CLIENT_ID.apps.googleusercontent.com</string>
+
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+</dict>
+</plist>

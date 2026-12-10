@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder lightning-bolt mark; swap for real launcher artwork
+     before shipping (see ic_launcher_background.xml's doc comment). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,24 L38,60 L52,60 L48,84 L74,48 L58,48 Z" />
+</vector>

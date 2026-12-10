@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      A single, minimal Android:Theme is required for the manifest / launch
+      window even though the app itself is 100% Jetpack Compose (Material 3
+      theming lives in code, see core/designsystem/Theme.kt). This XML
+      theme only controls the system splash/launch background before
+      Compose takes over, mirroring how little iOS's own LaunchScreen does.
+    -->
+    <style name="Theme.Stevaris" parent="Theme.Material3.DayNight.NoActionBar" />
+</resources>

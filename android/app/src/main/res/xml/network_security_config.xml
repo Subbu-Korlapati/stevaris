@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext disabled everywhere; the app talks to exactly one host
+  (api.example.com, see AppConfig.apiBaseURL on iOS / ApiConfig.kt
+  here) over TLS. Certificate pinning intentionally NOT added yet; see
+  docs/ARCHITECTURE.md §6 for the "stay symmetric with iOS until a real
+  threat model calls for it" rationale.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

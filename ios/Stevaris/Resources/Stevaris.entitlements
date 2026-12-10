@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.in-app-payments</key>
+	<array>
+		<string>merchant.com.stevaris.app</string>
+	</array>
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
+	<!--
+	Push Notifications capability (device tokens for alert-style pushes,
+	push-to-update for Live Activities — see Core/Push/PushManager.swift).
+	Xcode automatically rewrites "development" to "production" at archive
+	time when the build is signed with a distribution provisioning profile,
+	so this one value is correct for every configuration without a
+	per-scheme entitlements file.
+	-->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!--
+	Associated Domains (universal links for the ad-hoc QR web checkout
+	handoff, see README §5 "Key flows") is commented out until that flow is
+	actually built — an entitlement declared but unused just adds a
+	provisioning-profile capability to keep in sync for no benefit yet.
+
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:pay.stevaris.app</string>
+	</array>
+	-->
+</dict>
+</plist>

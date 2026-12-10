@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Placeholder launcher-icon background only; the real brand palette
+         lives in code (core/designsystem/Color.kt), matching AppTheme.swift's
+         named-asset colors on iOS. Swap for real launcher artwork before
+         shipping; this keeps the adaptive-icon resource set valid so the
+         project resolves without needing raster assets checked in. -->
+    <color name="ic_launcher_background">#0F172A</color>
+</resources>

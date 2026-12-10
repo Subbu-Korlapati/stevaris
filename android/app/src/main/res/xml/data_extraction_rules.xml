@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Excludes the EncryptedSharedPreferences file backing TokenStore from
+  Auto Backup / device transfer; the direct analogue of KeychainStore's
+  kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly item on iOS, which also
+  never leaves the device or survives a restore-from-backup. See
+  docs/ARCHITECTURE.md §6.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="stevaris_secure_prefs.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="stevaris_secure_prefs.xml" />
+    </device-transfer>
+</data-extraction-rules>
